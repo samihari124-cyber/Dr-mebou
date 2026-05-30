@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr Mebou - Excellence Médicale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        marine: '#0A255C',
+                        bordeaux: '#70152B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        .bg-medical {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#0A255C 0.5px, transparent 0.5px), radial-gradient(#70152B 0.5px, #f8fafc 0.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            opacity: 0.03;
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .glass-header {
+            background: rgba(10, 37, 92, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #70152B;
+        }
+
+        /* FILIGRANE DE FOND (PLUSIEURS PETITS LOGOS INCLINÉS) */
+        .watermark-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.04;
+            pointer-events: none;
+            background-image: url('https://i.ibb.co/whpt24S8/IMG-9549.png');
+            background-size: 100px 100px;
+            background-repeat: repeat;
+            transform: rotate(-15deg) scale(1.2);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+    <div id="gatewayForm" class="fixed inset-0 z-[100] flex items-center justify-center bg-marine px-4 overflow-y-auto py-8 relative">
+        
+        <div class="watermark-bg"></div>
+
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 border-t-8 border-bordeaux relative overflow-hidden z-10">
+            <div class="text-center mb-6">
+                <img src="https://i.ibb.co/whpt24S8/IMG-9549.png" alt="Logo Dr Mebou" class="h-28 mx-auto object-contain mb-4">
+                <h2 class="text-2xl font-extrabold text-marine">Accès Plateforme</h2>
+                <p class="text-slate-500 text-sm mt-1">Identifiez-vous pour débloquer les cours</p>
+            </div>
+
+            <div class="space-y-4">
+                <input type="text" id="nom" placeholder="Nom" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-transparent outline-none transition bg-slate-50">
+                <input type="text" id="prenom" placeholder="Prénom" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-transparent outline-none transition bg-slate-50">
+                
+                <div>
+                    <input type="email" id="email" placeholder="Adresse Email (ex: nom@gmail.com)" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-transparent outline-none transition bg-slate-50">
+                    <p class="text-[10px] text-slate-400 mt-1 px-1"><i class="fa-solid fa-info-circle mr-1"></i> Une adresse se terminant par @gmail.com est requise.</p>
+                </div>
+
+                <div>
+                    <input type="tel" id="telephone" placeholder="N° de téléphone (07...)" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-transparent outline-none transition bg-slate-50 mb-2">
+                    <label class="flex items-center gap-2 px-1 cursor-pointer select-none">
+                        <input type="checkbox" id="joinWhatsapp" class="w-4 h-4 text-bordeaux border-slate-300 rounded focus:ring-bordeaux accent-bordeaux">
+                        <span class="text-xs text-slate-600 font-medium">Inclure mon numéro dans la communauté WhatsApp</span>
+                    </label>
+                </div>
+
+                <input type="text" id="faculte" placeholder="Faculté (Ex: FMPM, FMPF...)" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-transparent outline-none transition bg-slate-50">
+                <input type="text" id="ville" placeholder="Ville (Ex: Marrakech, Fès...)" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-bordeaux focus:border-transparent outline-none transition bg-slate-50">
+                
+                <div class="pt-2 border-t border-slate-100">
+                    <label class="flex items-start gap-2 px-1 cursor-pointer select-none">
+                        <input type="checkbox" id="acceptTerms" class="w-4 h-4 text-bordeaux border-slate-300 rounded focus:ring-bordeaux accent-bordeaux mt-0.5">
+                        <span class="text-xs text-slate-600 font-semibold">J'accepte les termes d'utilisation de la plateforme</span>
+                    </label>
+                </div>
+
+                <p id="errorMessage" class="text-red-600 text-xs font-bold hidden text-center"><i class="fa-solid fa-circle-exclamation mr-1"></i> Remplissez tous les champs.</p>
+                <p id="emailErrorMessage" class="text-red-600 text-xs font-bold hidden text-center"><i class="fa-solid fa-envelope-circle-check mr-1"></i> L'adresse doit être un compte @gmail.com</p>
+                <p id="termsErrorMessage" class="text-red-600 text-xs font-bold hidden text-center"><i class="fa-solid fa-user-shield mr-1"></i> Vous devez accepter les termes d'utilisation.</p>
+
+                <button type="button" onclick="validerEtOuvrir()" id="submitBtn" class="w-full bg-bordeaux hover:bg-red-900 text-white font-bold py-4 px-4 rounded-xl transition transform hover:-translate-y-1 shadow-lg flex items-center justify-center gap-2">
+                    Accéder maintenant <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainContent" class="hidden min-h-screen flex flex-col">
+        
+        <header class="glass-header text-white sticky top-0 z-40 transition-all duration-300">
+            <div class="max-w-7xl mx-auto px-4 lg:px-8 py-3 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <img src="https://i.ibb.co/whpt24S8/IMG-9549.png" alt="Logo" class="h-10 object-contain" style="filter: contrast(1) brightness(1) drop-shadow(0 0 1px white) drop-shadow(0 0 1px white);">
+                    <div class="leading-none">
+                        <span class="text-xl font-black tracking-tighter uppercase block">DR MEBOU</span>
+                        <span class="text-[10px] text-bordeaux font-bold uppercase tracking-[2px]">Ecosystem Provider</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <div class="hidden md:flex gap-4 items-center">
+                        <a id="navInstagram" href="#" target="_blank" class="text-white hover:text-bordeaux transition text-xl" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a id="navTiktok" href="#" target="_blank" class="text-white hover:text-bordeaux transition text-lg" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a id="navEmail" href="#" class="text-white hover:text-bordeaux transition text-xl" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                    <a id="navWhatsApp" href="#" target="_blank" class="bg-white text-marine hover:bg-bordeaux hover:text-white px-4 py-2 rounded-full text-xs font-extrabold transition-all shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-phone"></i> CONTACTER
+                    </a>
+                    <button onclick="deconnexion()" class="bg-bordeaux hover:bg-red-900 text-white w-9 h-9 rounded-full flex items-center justify-center text-sm transition-all shadow-md" title="Se déconnecter">
+                        <i class="fa-solid fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <section class="relative pt-12 pb-20 px-4 overflow-hidden border-b border-slate-200">
+            <div class="bg-medical"></div>
+            <div class="max-w-6xl mx-auto flex flex-col items-center">
+                <div class="inline-flex items-center gap-2 bg-bordeaux/10 text-bordeaux px-4 py-2 rounded-full text-xs font-bold mb-8 animate-pulse">
+                    <span class="w-2 h-2 bg-bordeaux rounded-full"></span> PLATEFORME N°1 ÉTUDIANTS EN MÉDECINE
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl font-extrabold text-marine text-center mb-8 leading-[1.1]">
+                    Construire un <span class="text-bordeaux">Écosystème</span> Médical Global
+                </h1>
+                
+                <p class="text-slate-600 text-lg md:text-xl text-center max-w-4xl mb-16 leading-relaxed">
+                    Nous unissons nos forces pour bâtir un écosystème collaboratif et innovant qui va inclure les <span class="text-marine font-bold">médecins généralistes</span>, les <span class="text-marine font-bold">médecins spécialistes</span>, les <span class="text-marine font-bold">étudiants</span>, les <span class="text-marine font-bold">résidents</span>, ainsi que <span class="text-bordeaux font-bold">tout le cadre médical</span> pour faire progresser l'excellence académique et clinique.
+                </p>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition-all text-center">
+                        <div class="w-12 h-12 bg-marine/10 text-marine flex items-center justify-center rounded-xl text-xl mx-auto mb-4">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <h3 class="font-bold text-marine text-base mb-1">Généralistes</h3>
+                        <p class="text-slate-500 text-xs">Piliers de la prise en charge et de la transmission.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition-all text-center">
+                        <div class="w-12 h-12 bg-bordeaux/10 text-bordeaux flex items-center justify-center rounded-xl text-xl mx-auto mb-4">
+                            <i class="fa-solid fa-user-md"></i>
+                        </div>
+                        <h3 class="font-bold text-bordeaux text-base mb-1">Spécialistes</h3>
+                        <p class="text-slate-500 text-xs">Apport d'expertises pointues et de cas complexes.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition-all text-center">
+                        <div class="w-12 h-12 bg-marine/10 text-marine flex items-center justify-center rounded-xl text-xl mx-auto mb-4">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <h3 class="font-bold text-marine text-base mb-1">Étudiants</h3>
+                        <p class="text-slate-500 text-xs">Dynamisme, apprentissage et co-construction.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg transition-all text-center">
+                        <div class="w-12 h-12 bg-bordeaux/10 text-bordeaux flex items-center justify-center rounded-xl text-xl mx-auto mb-4">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+                        <h3 class="font-bold text-bordeaux text-base mb-1">Résidents</h3>
+                        <p class="text-slate-500 text-xs">Encadrement intermédiaire et rigueur clinique.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="courses" class="py-20 px-4 bg-slate-50">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-marine">Bibliothèque de Cours</h2>
+                        <p class="text-slate-500 mt-2">Accès direct aux modules d'explication médicale.</p>
+                    </div>
+                    <div class="bg-marine/5 border border-marine/10 px-4 py-2 rounded-xl text-marine text-xs font-bold">
+                        <i class="fa-solid fa-video mr-2"></i> 3 MODULES DISPONIBLES
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div onclick="ouvrirPageVideo(1)" class="group bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-200 cursor-pointer hover:shadow-2xl transition-all">
+                        <div class="aspect-video relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-marine/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div class="bg-white text-marine w-12 h-12 rounded-full flex items-center justify-center shadow-lg"><i class="fa-solid fa-play ml-1"></i></div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="bg-marine/10 text-marine text-[10px] font-black px-2 py-0.5 rounded uppercase">Module 01</span>
+                            <h3 class="text-lg font-bold text-marine group-hover:text-bordeaux transition-colors mt-2">Introduction Écosystème</h3>
+                        </div>
+                    </div>
+                    <div onclick="ouvrirPageVideo(2)" class="group bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-200 cursor-pointer hover:shadow-2xl transition-all">
+                        <div class="aspect-video relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-marine/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div class="bg-white text-marine w-12 h-12 rounded-full flex items-center justify-center shadow-lg"><i class="fa-solid fa-play ml-1"></i></div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="bg-marine/10 text-marine text-[10px] font-black px-2 py-0.5 rounded uppercase">Module 02</span>
+                            <h3 class="text-lg font-bold text-marine group-hover:text-bordeaux transition-colors mt-2">Clinique & Diagnostics</h3>
+                        </div>
+                    </div>
+                    <div onclick="ouvrirPageVideo(3)" class="group bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-200 cursor-pointer hover:shadow-2xl transition-all">
+                        <div class="aspect-video relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-marine/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div class="bg-white text-marine w-12 h-12 rounded-full flex items-center justify-center shadow-lg"><i class="fa-solid fa-play ml-1"></i></div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="bg-marine/10 text-marine text-[10px] font-black px-2 py-0.5 rounded uppercase">Module 03</span>
+                            <h3 class="text-lg font-bold text-marine group-hover:text-bordeaux transition-colors mt-2">Intégration Pro</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="plans" class="py-20 px-4 bg-marine text-white">
+            <div class="max-w-6xl mx-auto text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-extrabold mb-4">Formules & Abonnements</h2>
+                <p class="text-slate-400">Le détail complet de nos offres d'accompagnement académique.</p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto text-slate-900 items-stretch">
+                <div class="bg-white rounded-3xl p-6 flex flex-col justify-between border-4 border-transparent hover:border-bordeaux transition-all shadow-xl">
+                    <div>
+                        <h3 class="text-lg font-black text-marine uppercase">Découverte</h3>
+                        <div class="my-4"><span class="text-3xl font-black text-marine">GRATUIT</span></div>
+                        <p class="text-slate-500 text-xs mb-4">Idéal pour explorer nos modules de base et comprendre notre méthode.</p>
+                        <ul class="space-y-2 text-left border-t pt-4 text-xs text-slate-600">
+                            <li><i class="fa-solid fa-circle-check text-green-600 mr-1"></i> Accès à 3 vidéos explicatives</li>
+                            <li><i class="fa-solid fa-circle-check text-green-600 mr-1"></i> Navigation libre sur l'espace public</li>
+                            <li><i class="fa-solid fa-circle-check text-green-600 mr-1"></i> Aperçu partiel de l'écosystème</li>
+                        </ul>
+                    </div>
+                    <button class="bg-marine text-white font-black py-3 rounded-xl hover:bg-opacity-90 transition text-xs mt-6">COMMENCER</button>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 flex flex-col justify-between border-4 border-transparent relative shadow-xl">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-white text-[9px] font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-sm animate-pulse">Bientôt Dispo</div>
+                    <div>
+                        <h3 class="text-lg font-black text-marine uppercase">Dépannage Exam</h3>
+                        <div class="my-4 font-bold text-slate-400 text-sm uppercase italic">Prix selon module</div>
+                        <p class="text-slate-500 text-xs mb-4">Conçu spécifiquement pour les révisions de dernière minute avant les contrôles.</p>
+                        <ul class="space-y-2 text-left border-t pt-4 text-xs text-slate-600">
+                            <li><i class="fa-solid fa-circle-check text-bordeaux mr-1"></i> Synthèses de cours ultra-condensées</li>
+                            <li><i class="fa-solid fa-circle-check text-bordeaux mr-1"></i> Flashcards et mots-clés incontournables</li>
+                            <li><i class="fa-solid fa-circle-check text-bordeaux mr-1"></i> Banques de QCM ciblées par matière</li>
+                            <li><i class="fa-solid fa-circle-check text-bordeaux mr-1"></i> Achat unique par module de révision</li>
+                        </ul>
+                    </div>
+                    <button disabled class="bg-slate-100 text-slate-400 font-black py-3 rounded-xl cursor-not-allowed text-xs mt-6">INDISPONIBLE</button>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 flex flex-col justify-between border-4 border-transparent relative shadow-xl">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-white text-[9px] font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-sm animate-pulse">Bientôt Dispo</div>
+                    <div>
+                        <h3 class="text-lg font-black text-marine uppercase">Abo Mensuel</h3>
+                        <div class="my-4"><span class="text-3xl font-black text-marine">100 DH</span><span class="text-xs text-slate-400 font-medium"> / mois</span></div>
+                        <p class="text-slate-500 text-xs mb-4">Un accès régulier et sans engagement pour suivre vos cours à votre rythme.</p>
+                        <ul class="space-y-2 text-left border-t pt-4 text-xs text-slate-600">
+                            <li><i class="fa-solid fa-circle-check text-bordeaux mr-1"></i> Accès illimité à tout le catalogue vidéo</li>
+                            <li><i class="fa-solid fa-circle-check text-bordeaux mr-1"></i> Mises à jour hebdomadaires des modules</li>
+                            <li><i class="fa-solid fa-circle-check text-bordeaux mr-1"></i> Fiches cliniques téléchargeables (PDF)</li>
+                            <li><i class="fa-solid fa-circle-check text-bordeaux mr-1"></i> Liberté de résiliation à tout moment</li>
+                        </ul>
+                    </div>
+                    <button disabled class="bg-slate-100 text-slate-400 font-black py-3 rounded-xl cursor-not-allowed text-xs mt-6">INDISPONIBLE</button>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 flex flex-col justify-between border-4 border-bordeaux relative shadow-xl">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-white text-[9px] font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-sm animate-pulse">Bientôt Dispo</div>
+                    <div>
+                        <h3 class="text-lg font-black text-marine uppercase">Abo Annuel</h3>
+                        <div class="my-4"><span class="text-3xl font-black text-marine">800 DH</span><span class="text-xs text-slate-400 font-medium"> / an</span></div>
+                        <p class="text-slate-500 text-xs mb-4">La formule premium complète pour sécuriser toute votre année universitaire.</p>
+                        <ul class="space-y-2 text-left border-t pt-4 text-xs text-slate-600">
+                            <li><i class="fa-solid fa-circle-check text-bordeaux mr-1"></i> <strong>Tout le contenu</strong> de l'Abo Mensuel</li>
+                            <li><i class="fa-solid fa-circle-check text-bordeaux mr-1"></i> Économie importante (2 mois gratuits)</li>
+                            <li><i class="fa-solid fa-circle-check text-bordeaux mr-1"></i> Sessions Lives & Replays de révision</li>
+                            <li><i class="fa-solid fa-circle-check text-bordeaux mr-1"></i> Accès prioritaire à la communauté privée</li>
+                        </ul>
+                    </div>
+                    <button disabled class="bg-slate-100 text-slate-400 font-black py-3 rounded-xl cursor-not-allowed text-xs mt-6">INDISPONIBLE</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-marine text-slate-500 pt-12 pb-8 px-4 border-t border-white/5 text-center text-xs font-bold tracking-widest uppercase">
+            &copy; 2026 DR MEBOU - Tous droits réservés
+        </footer>
+    </div>
+
+    <div id="videoPage" class="hidden min-h-screen flex flex-col bg-slate-900 text-white">
+        <div class="bg-marine/80 backdrop-blur-md px-6 py-4 flex items-center justify-between border-b border-bordeaux">
+            <button onclick="fermerPageVideo()" class="bg-white/10 hover:bg-bordeaux text-white px-5 py-2 rounded-full text-xs font-bold transition flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> RETOUR
+            </button>
+            <img src="https://i.ibb.co/whpt24S8/IMG-9549.png" alt="Logo" class="h-8 object-contain" style="filter: contrast(1) brightness(1) drop-shadow(0 0 1px white) drop-shadow(0 0 1px white);">
+        </div>
+
+        <div class="flex-grow flex flex-col items-center justify-center px-4 py-8 max-w-5xl mx-auto w-full">
+            <div class="w-full bg-black aspect-video rounded-[2rem] shadow-2xl relative flex items-center justify-center border border-white/10 overflow-hidden group">
+                <div class="absolute inset-0 bg-cover bg-center opacity-30" id="videoPageCover"></div>
+                <div class="z-10 text-center">
+                    <i class="fa-solid fa-play text-8xl text-bordeaux hover:scale-110 transition duration-300 cursor-pointer drop-shadow-2xl"></i>
+                    <h2 id="pageVideoTitle" class="text-3xl font-black mt-8 uppercase tracking-tight">Titre du cours</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CONFIG = {
+            formspree_id: "mqejjpqq",
+            instagram_url: "https://www.instagram.com/dr.mebou?igsh=amx2eTNteHVicTc=",
+            tiktok_url: "https://www.tiktok.com/@dr.mebou?_r=1&_t=ZS-96lwJRI4FhF",
+            email: "contact@drmebou.com",
+            phone: "212718022173" 
+        };
+
+        window.onload = () => {
+            document.getElementById('navInstagram').href = CONFIG.instagram_url;
+            document.getElementById('navTiktok').href = CONFIG.tiktok_url;
+            document.getElementById('navEmail').href = `mailto:${CONFIG.email}`;
+            document.getElementById('navWhatsApp').href = `https://wa.me/${CONFIG.phone}`;
+        };
+
+        function validerEtOuvrir() {
+            const champs = ['nom', 'prenom', 'email', 'telephone', 'faculte', 'ville'];
+            const values = {};
+            let valide = true;
+
+            const errGeneral = document.getElementById('errorMessage');
+            const errEmail = document.getElementById('emailErrorMessage');
+            const errTerms = document.getElementById('termsErrorMessage');
+            
+            errGeneral.classList.add('hidden');
+            errEmail.classList.add('hidden');
+            errTerms.classList.add('hidden');
+
+            champs.forEach(id => {
+                const val = document.getElementById(id).value.trim();
+                if(!val) valide = false;
+                values[id] = val;
+            });
+
+            if(!valide) {
+                errGeneral.classList.remove('hidden');
+                return;
+            }
+
+            const emailValue = values['email'].toLowerCase();
+            if(!emailValue.endsWith('@gmail.com')) {
+                errEmail.classList.remove('hidden');
+                return;
+            }
+
+            const acceptTermsChecked = document.getElementById('acceptTerms').checked;
+            if(!acceptTermsChecked) {
+                errTerms.classList.remove('hidden');
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> SYNC...';
+
+            const joinParagraph = document.getElementById('joinWhatsapp').checked ? "OUI" : "NON";
+
+            const formData = new FormData();
+            Object.keys(values).forEach(k => formData.append(k.toUpperCase(), values[k]));
+            formData.append('REJOINDRE_WHATSAPP', joinParagraph);
+            formData.append('TERMES_UTILISATION_ACCEPTES', "OUI");
+
+            fetch(`https://formspree.io/f/${CONFIG.formspree_id}`, {
+                method: "POST",
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            });
+
+            document.getElementById('gatewayForm').classList.add('hidden');
+            document.getElementById('mainContent').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function deconnexion() {
+            document.getElementById('mainContent').classList.add('hidden');
+            document.getElementById('gatewayForm').classList.remove('hidden');
+            
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = false;
+            btn.innerHTML = 'Accéder maintenant <i class="fa-solid fa-chevron-right"></i>';
+
+            const champs = ['nom', 'prenom', 'email', 'telephone', 'faculte', 'ville'];
+            champs.forEach(id => document.getElementById(id).value = "");
+            document.getElementById('joinWhatsapp').checked = false;
+            document.getElementById('acceptTerms').checked = false;
+
+            window.scrollTo(0, 0);
+        }
+
+        const COURS = {
+            1: { title: "Introduction Écosystème", progress: "45%", cover: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200" },
+            2: { title: "Clinique & Diagnostics", progress: "80%", cover: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=1200" },
+            3: { title: "Intégration Pro", progress: "10%", cover: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200" }
+        };
+
+        function ouvrirPageVideo(id) {
+            const c = COURS[id];
+            document.getElementById('mainContent').classList.add('hidden');
+            document.getElementById('pageVideoTitle').innerText = c.title;
+            document.getElementById('videoPageCover').style.backgroundImage = `url('${c.cover}')`;
+            document.getElementById('videoPage').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function fermerPageVideo() {
+            document.getElementById('videoPage').classList.add('hidden');
+            document.getElementById('mainContent').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
